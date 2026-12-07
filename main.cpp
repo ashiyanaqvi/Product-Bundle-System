@@ -5,9 +5,9 @@
 
 using namespace std;
 
-class Product
+// Product Structure
+struct Product
 {
-public:
     string name;
     double price;
 
@@ -20,6 +20,38 @@ public:
     }
 };
 
+// Pricing Engine Class
+class PricingEngine
+{
+public:
+
+    // Single Product Pricing
+    double price(Product p)
+    {
+        return p.price;
+    }
+
+    // Quantity Discount Pricing
+    double price(Product p, int quantity)
+    {
+        double total = p.price * quantity;
+
+        if (quantity >= 5)
+        {
+            total = total - (total * 0.10);
+        }
+
+        return total;
+    }
+
+    // Bundle Pricing
+    double price(double bundleTotal)
+    {
+        return bundleTotal - (bundleTotal * 0.15);
+    }
+};
+
+// Bundle Class
 class Bundle
 {
 public:
@@ -39,10 +71,14 @@ public:
         Bundle merged(bundleName + " + " + other.bundleName);
 
         for (int index : productIndexes)
+        {
             merged.productIndexes.push_back(index);
+        }
 
         for (int index : other.productIndexes)
+        {
             merged.productIndexes.push_back(index);
+        }
 
         return merged;
     }
@@ -50,6 +86,7 @@ public:
 
 vector<Product> products;
 vector<Bundle> bundles;
+PricingEngine engine;
 
 void addProducts()
 {
@@ -89,7 +126,7 @@ void viewProducts()
         return;
     }
 
-    cout << "\n===== PRODUCTS =====\n";
+    cout << "\n===== PRODUCT LIST =====\n";
 
     for (int i = 0; i < products.size(); i++)
     {
@@ -150,7 +187,7 @@ void viewBundles()
         return;
     }
 
-    cout << "\n===== BUNDLES =====\n";
+    cout << "\n===== PRICED BUNDLE LIST =====\n";
 
     for (int i = 0; i < bundles.size(); i++)
     {
@@ -164,15 +201,57 @@ void viewBundles()
         {
             cout << "- "
                  << products[index].name
-                 << endl;
+                 << " (Rs."
+                 << products[index].price
+                 << ")" << endl;
 
             total += products[index].price;
         }
 
-        cout << "Total Price: Rs."
+        cout << "Original Price: Rs."
              << total
              << endl;
+
+        cout << "Bundle Price (15% Off): Rs."
+             << engine.price(total)
+             << endl;
     }
+}
+
+void showPricing()
+{
+    if (products.empty())
+    {
+        cout << "\nAdd Products First!\n";
+        return;
+    }
+
+    int index;
+    int quantity;
+
+    viewProducts();
+
+    cout << "\nSelect Product Number: ";
+    cin >> index;
+
+    if (index < 1 || index > products.size())
+    {
+        cout << "Invalid Product!";
+        return;
+    }
+
+    cout << "Enter Quantity: ";
+    cin >> quantity;
+
+    Product p = products[index - 1];
+
+    cout << "\nSingle Product Price: Rs."
+         << engine.price(p)
+         << endl;
+
+    cout << "Quantity Discount Price: Rs."
+         << engine.price(p, quantity)
+         << endl;
 }
 
 void mergeBundles()
@@ -187,8 +266,8 @@ void mergeBundles()
 
     bundles.push_back(merged);
 
-    cout << "\nBundles Merged Successfully!\n";
-    cout << "New Bundle: "
+    cout << "\nBundles Merged Successfully!" << endl;
+    cout << "New Bundle Name: "
          << merged.bundleName
          << endl;
 }
@@ -199,53 +278,58 @@ int main()
 
     do
     {
-        cout << "\n============================";
-        cout << "\n PRODUCT BUNDLE SYSTEM";
-        cout << "\n============================";
+        cout << "\n===================================";
+        cout << "\n PRODUCT BUNDLE PRICING ENGINE";
+        cout << "\n===================================";
 
         cout << "\n1. Add Products";
         cout << "\n2. View Products";
         cout << "\n3. Create Bundle";
         cout << "\n4. View Bundles";
-        cout << "\n5. Merge First Two Bundles";
-        cout << "\n6. Exit";
+        cout << "\n5. Show Pricing";
+        cout << "\n6. Merge First Two Bundles";
+        cout << "\n7. Exit";
 
         cout << "\n\nEnter Choice: ";
         cin >> choice;
 
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-        switch(choice)
+        switch (choice)
         {
-            case 1:
-                addProducts();
-                break;
+        case 1:
+            addProducts();
+            break;
 
-            case 2:
-                viewProducts();
-                break;
+        case 2:
+            viewProducts();
+            break;
 
-            case 3:
-                createBundle();
-                break;
+        case 3:
+            createBundle();
+            break;
 
-            case 4:
-                viewBundles();
-                break;
+        case 4:
+            viewBundles();
+            break;
 
-            case 5:
-                mergeBundles();
-                break;
+        case 5:
+            showPricing();
+            break;
 
-            case 6:
-                cout << "\nThank You!\n";
-                break;
+        case 6:
+            mergeBundles();
+            break;
 
-            default:
-                cout << "\nInvalid Choice!\n";
+        case 7:
+            cout << "\nThank You!\n";
+            break;
+
+        default:
+            cout << "\nInvalid Choice!\n";
         }
 
-    } while(choice != 6);
+    } while (choice != 7);
 
     return 0;
 }
