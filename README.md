@@ -40,26 +40,30 @@ This project simulates bundle pricing systems commonly used in e-commerce platfo
 ## Classes Used
 
 1. Product (Structure)
+
 2. Bundle (Class)
+
 3. PricingEngine (Class)
 
 --------------------------------------------------
 
 ## Features
 
-1. Add Multiple Products
+### 1. Add Multiple Products
 
 Users can add multiple products at once.
 
 Example:
 
 Laptop - Rs.50000
+
 Gaming Keyboard - Rs.4000
+
 Face Wash - Rs.300
 
 --------------------------------------------------
 
-2. Create Product Bundles
+### 2. Create Product Bundles
 
 Users can create custom bundles by selecting products.
 
@@ -72,25 +76,22 @@ Tech Pack
 
 --------------------------------------------------
 
-3. Product Pricing
+### 3. Product Pricing
 
 Single Product Pricing:
-
-Price of one product can be calculated.
+- Calculates the price of a single product.
 
 Quantity Discount Pricing:
-
-Products purchased in quantity receive discounts.
+- Applies discounts when products are purchased in larger quantities.
 
 Bundle Pricing:
-
-Bundle receives an additional discount.
+- Applies an additional discount to product bundles.
 
 --------------------------------------------------
 
-4. Bundle Merging
+### 4. Bundle Merging
 
-Two bundles can be merged using the overloaded + operator.
+Two bundles can be merged using the overloaded '+' operator.
 
 Example:
 
@@ -98,7 +99,7 @@ Tech Pack + Office Pack
 
 --------------------------------------------------
 
-5. View Priced Bundle List
+### 5. View Priced Bundle List
 
 Displays:
 
@@ -111,7 +112,7 @@ Displays:
 
 ## Function Overloading
 
-Used in PricingEngine class.
+Implemented in the PricingEngine class.
 
 Examples:
 
@@ -125,7 +126,7 @@ price(double bundleTotal)
 
 ## Operator Overloading
 
-Used in Bundle class.
+Implemented in the Bundle class.
 
 Example:
 
@@ -136,11 +137,17 @@ Bundle operator+(const Bundle& other)
 ## Sample Menu
 
 1. Add Products
+
 2. View Products
+
 3. Create Bundle
+
 4. View Bundles
+
 5. Show Pricing
+
 6. Merge First Two Bundles
+
 7. Exit
 
 --------------------------------------------------
@@ -149,7 +156,7 @@ Bundle operator+(const Bundle& other)
 
 Language: C++
 
-Concepts:
+Concepts Used:
 - OOP
 - Structures
 - Function Overloading
@@ -175,3 +182,9 @@ Ashiya Mariyam
 - Array of Objects
 - Menu Driven Programming
 - Product Bundle Management
+
+--------------------------------------------------
+
+## Conclusion
+
+This project successfully demonstrates the implementation of major OOP concepts through a real-world Product Bundle Pricing Engine. The system allows efficient product management, bundle creation, pricing calculations, and bundle merging using operator overloading.
